@@ -2,8 +2,5 @@ node_modules/
 out/
 files/received/
 .DS_Store
-report.html
-DEMO.md
-THEORY.md
 *.pdf
 screenshots/
