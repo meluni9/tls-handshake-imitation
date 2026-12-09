@@ -1,0 +1,30 @@
+# Маршрути: A бачить усю мережу, хоча має лише двох сусідів
+A routes
+# E2E-рукостискання між несусідніми вузлами A і G
+A send G Привіт, G! Це A через усю мережу
+sleep 9
+G send A Отримав, відповідаю тим самим каналом
+sleep 4
+# Файл через мережу: розрізання на кадри по 128 байт
+A file F files/report.txt
+sleep 10
+# Бродкаст від C по дереву найкоротших шляхів
+C bcast Увага всім вузлам: перевірка зв'язку
+sleep 3
+# Вузол D вимкнено: мережа перебудовує маршрути
+stop D
+sleep 3
+A routes
+A send F Чи дійде без D?
+sleep 4
+# Атаки на автентифікацію
+rogue fake-ca --as B --target A
+rogue stolen-cert --as B --target A
+rogue register --as X
+rogue register --as B
+# Відкликання сертифіката E
+ca revoke E
+A hs E
+sleep 6
+A stats
+sleep 1
