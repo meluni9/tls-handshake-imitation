@@ -1,0 +1,13 @@
+{
+  "name": "tls-handshake-imitation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "РГР «Безпека програмного забезпечення»: імітація TLS/SSL рукостискання і захищений канал (Node.js, без залежностей)",
+  "scripts": {
+    "server": "node src/server.js",
+    "client": "node src/client.js",
+    "sniffer": "node src/sniffer.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
